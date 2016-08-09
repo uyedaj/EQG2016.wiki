@@ -119,7 +119,7 @@ Visualize the trait on the tree (always do this!!)
 phenogram(tdW$phy, tdW[['lnMass']], spread.labels=FALSE, fsize=0.4)
 ```
 
-![plot of chunk unnamed-chunk-8](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-8-1.png)
+![plot of chunk unnamed-chunk-8](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-8-1.png)
 
 Run a bayou analysis by first setting up a prior distribution for parameters. Let's split up the data frame now
 that everything is order and make our prior distribution.
@@ -137,7 +137,7 @@ priorOU <- make.prior(tree,
                      )
 ```
 
-![plot of chunk unnamed-chunk-9](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-9-1.png)
+![plot of chunk unnamed-chunk-9](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-9-1.png)
 
 We can simulate some values from the prior distribution to test to make sure our prior function works.
 
@@ -145,14 +145,14 @@ We can simulate some values from the prior distribution to test to make sure our
 startpars <- priorSim(priorOU, tree, plot=TRUE)$pars[[1]]
 ```
 
-![plot of chunk unnamed-chunk-10](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-10-1.png)
+![plot of chunk unnamed-chunk-10](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-10-1.png)
 
 ```r
 priorOU(startpars)
 ```
 
 ```
-## [1] -104.5195
+## [1] -146.7863
 ```
 
 Now that we have a prior function, let's build an MCMC object that will help us run our analyses.
@@ -187,7 +187,7 @@ mcmcOU$run(10000)
 Load the chain back into R and clean up the output files, saving the chain as an RDS file. 
 
 ```r
-chainOU <- mcmcOU$load(saveRDS=TRUE, cleanup=TRUE)
+chainOU <- mcmcOU$load(saveRDS=TRUE)
 ```
 
 ```
@@ -291,7 +291,7 @@ summary(chainOU)
 plot(chainOU)
 ```
 
-![plot of chunk unnamed-chunk-14](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-14-1.png)![plot of chunk unnamed-chunk-14](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-14-2.png)
+![plot of chunk unnamed-chunk-14](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-14-1.png)![plot of chunk unnamed-chunk-14](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-14-2.png)
 
 ## Visualization
 Visualizing a tree this large is difficult on a screen as small as ours, so let's output the file to a pdf with
@@ -312,21 +312,21 @@ plotSimmap.mcmc(chainOU, burnin=0.3, cex=0.5)
 ## post-burnin chain instead
 ```
 
-![plot of chunk unnamed-chunk-16](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-16-1.png)
+![plot of chunk unnamed-chunk-16](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-16-1.png)
 
 ```r
 #Branch color proportional to posterior mode value for theta
 plotBranchHeatMap(tree, chainOU, variable="theta", burnin=0.3, cex=0.5, lwd=2)
 ```
 
-![plot of chunk unnamed-chunk-16](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-16-2.png)
+![plot of chunk unnamed-chunk-16](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-16-2.png)
 
 ```r
 #Phenogram with branches with posterior probabilities > 0.3 colored and a density plot of the posterior of all thetas:
 phenogram.density(tree, dat, burnin=0.3, chainOU, pp.cutoff=0.3)
 ```
 
-![plot of chunk unnamed-chunk-16](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-16-3.png)
+![plot of chunk unnamed-chunk-16](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-16-3.png)
 
 ```r
 dev.off()
@@ -342,7 +342,7 @@ shiftsumOU <- shiftSummaries(chainOU, mcmcOU, pp.cutoff=0.5)
 plotShiftSummaries(shiftsumOU)
 ```
 
-![plot of chunk unnamed-chunk-19](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-19-1.png)![plot of chunk unnamed-chunk-19](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-19-2.png)![plot of chunk unnamed-chunk-19](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-19-3.png)![plot of chunk unnamed-chunk-19](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-19-4.png)![plot of chunk unnamed-chunk-19](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-19-5.png)![plot of chunk unnamed-chunk-19](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-19-6.png)![plot of chunk unnamed-chunk-19](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-19-7.png)![plot of chunk unnamed-chunk-19](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-19-8.png)![plot of chunk unnamed-chunk-19](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-19-9.png)![plot of chunk unnamed-chunk-19](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-19-10.png)![plot of chunk unnamed-chunk-19](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-19-11.png)![plot of chunk unnamed-chunk-19](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-19-12.png)![plot of chunk unnamed-chunk-19](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-19-13.png)
+![plot of chunk unnamed-chunk-19](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-19-1.png)![plot of chunk unnamed-chunk-19](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-19-2.png)![plot of chunk unnamed-chunk-19](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-19-3.png)![plot of chunk unnamed-chunk-19](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-19-4.png)![plot of chunk unnamed-chunk-19](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-19-5.png)![plot of chunk unnamed-chunk-19](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-19-6.png)![plot of chunk unnamed-chunk-19](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-19-7.png)![plot of chunk unnamed-chunk-19](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-19-8.png)![plot of chunk unnamed-chunk-19](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-19-9.png)![plot of chunk unnamed-chunk-19](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-19-10.png)![plot of chunk unnamed-chunk-19](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-19-11.png)![plot of chunk unnamed-chunk-19](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-19-12.png)![plot of chunk unnamed-chunk-19](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-19-13.png)
 
 ```r
 dev.off()
@@ -359,7 +359,7 @@ for(i in seq(floor(0.3*length(chainOU$gen)), length(chainOU$gen), length.out=9))
 }
 ```
 
-![plot of chunk unnamed-chunk-21](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-21-1.png)
+![plot of chunk unnamed-chunk-21](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-21-1.png)
 
 ```r
 par(mfrow=c(1,1))
@@ -379,7 +379,7 @@ hist(log(samp,10), breaks=100)
 abline(v=log(c(1,max(branching.times(tree))),10), col="red", lwd=2, lty=2)
 ```
 
-![plot of chunk unnamed-chunk-22](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-22-1.png)
+![plot of chunk unnamed-chunk-22](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-22-1.png)
 Notice that there is about equal density of prior probability on the half-life being greater than tree height (rightmost
 red line) as there is below 1 million years (leftmost red line). The exact quantiles of this distribution are:
 
@@ -400,7 +400,7 @@ par.Vy <- list(meanlog=log(0.0958), sdlog=0.2)
 hist(rlnorm(10000, par.Vy$meanlog, par.Vy$sdlog))
 ```
 
-![plot of chunk unnamed-chunk-24](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-24-1.png)
+![plot of chunk unnamed-chunk-24](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-24-1.png)
 
 ```r
 priorBB <- make.prior(tree, 
@@ -414,7 +414,7 @@ priorBB <- make.prior(tree,
 )
 ```
 
-![plot of chunk unnamed-chunk-24](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-24-2.png)
+![plot of chunk unnamed-chunk-24](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-24-2.png)
 
 
 We then run everything as we did before.
@@ -424,7 +424,7 @@ We then run everything as we did before.
 startparsBB <- priorSim(priorBB, tree, plot=TRUE)$pars[[1]]
 ```
 
-![plot of chunk unnamed-chunk-25](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-25-1.png)
+![plot of chunk unnamed-chunk-25](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-25-1.png)
 
 ```r
 priorBB(startparsBB)
@@ -457,7 +457,14 @@ mcmcBB$run(10000)
 ```
 
 ```r
-chainBB <- mcmcBB$load()
+chainBB <- mcmcBB$load(saveRDS=TRUE)
+```
+
+```
+## file saved to ../output/runs/modelBB///modelBB_r001.chain.rds
+```
+
+```r
 chainBB <- set.burnin(chainBB, 0.3)
 summary(chainBB)
 ```
@@ -533,7 +540,7 @@ summary(chainBB)
 plot(chainBB)
 ```
 
-![plot of chunk unnamed-chunk-26](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-26-1.png)![plot of chunk unnamed-chunk-26](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-26-2.png)
+![plot of chunk unnamed-chunk-26](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-26-1.png)![plot of chunk unnamed-chunk-26](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-26-2.png)
 
 
 ```r
@@ -551,21 +558,21 @@ plotSimmap.mcmc(chainBB, burnin=0.3, cex=0.5)
 ## post-burnin chain instead
 ```
 
-![plot of chunk unnamed-chunk-28](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-28-1.png)
+![plot of chunk unnamed-chunk-28](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-28-1.png)
 
 ```r
 #Branch color proportional to posterior mode value for theta
 plotBranchHeatMap(tree, chainBB, variable="theta", burnin=0.3, cex=0.5, lwd=2)
 ```
 
-![plot of chunk unnamed-chunk-28](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-28-2.png)
+![plot of chunk unnamed-chunk-28](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-28-2.png)
 
 ```r
 #Phenogram with branches with posterior probabilities > 0.3 colored and a density plot of the posterior of all thetas:
 phenogram.density(tree, dat, burnin=0.3, chainBB, pp.cutoff=0.3)
 ```
 
-![plot of chunk unnamed-chunk-28](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-28-3.png)
+![plot of chunk unnamed-chunk-28](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-28-3.png)
 
 ```r
 dev.off()
@@ -605,7 +612,7 @@ priorQG <- make.prior(QGtree,
 )
 ```
 
-![plot of chunk unnamed-chunk-31](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-31-1.png)
+![plot of chunk unnamed-chunk-31](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-31-1.png)
 
 Note that this model has difficulty fitting if the starting point is a poor fit. So rather than drawing from the prior distribution,
 we will start with shifts chosen by previous analyses:
@@ -615,7 +622,7 @@ endparBB <- pull.pars(length(chainBB$gen), chainBB, mcmcBB$model.pars)
 startpars <- priorSim(priorQG, QGtree)$pars[[1]]
 ```
 
-![plot of chunk unnamed-chunk-32](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-32-1.png)
+![plot of chunk unnamed-chunk-32](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-32-1.png)
 
 ```r
 startpars <- c(startpars[1:4], endparBB[3:8])
@@ -641,7 +648,14 @@ mcmcQG$run(10000)
 ```
 
 ```r
-chainQG <- mcmcQG$load()
+chainQG <- mcmcQG$load(saveRDS=TRUE)
+```
+
+```
+## file saved to ../output/runs/modelQG///modelQG_r001.chain.rds
+```
+
+```r
 chainQG <- set.burnin(chainQG, 0.3)
 summary(chainQG)
 ```
@@ -741,7 +755,7 @@ summary(chainQG)
 plot(chainQG)
 ```
 
-![plot of chunk unnamed-chunk-32](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-32-2.png)![plot of chunk unnamed-chunk-32](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-32-3.png)![plot of chunk unnamed-chunk-32](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-32-4.png)
+![plot of chunk unnamed-chunk-32](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-32-2.png)![plot of chunk unnamed-chunk-32](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-32-3.png)![plot of chunk unnamed-chunk-32](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-32-4.png)
 
 
 ```r
@@ -759,21 +773,21 @@ plotSimmap.mcmc(chainQG, burnin=0.3, cex=0.5)
 ## post-burnin chain instead
 ```
 
-![plot of chunk unnamed-chunk-34](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-34-1.png)
+![plot of chunk unnamed-chunk-34](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-34-1.png)
 
 ```r
 #Branch color proportional to posterior mode value for theta
 plotBranchHeatMap(QGtree, chainQG, variable="theta", burnin=0.3, cex=0.5, lwd=2)
 ```
 
-![plot of chunk unnamed-chunk-34](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-34-2.png)
+![plot of chunk unnamed-chunk-34](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-34-2.png)
 
 ```r
 #Phenogram with branches with posterior probabilities > 0.3 colored and a density plot of the posterior of all thetas:
 phenogram.density(QGtree, dat, burnin=0.3, chainQG, pp.cutoff=0.3)
 ```
 
-![plot of chunk unnamed-chunk-34](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-34-3.png)
+![plot of chunk unnamed-chunk-34](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-34-3.png)
 
 ```r
 dev.off()
@@ -803,6 +817,12 @@ ssBB <- mcmcBB$steppingstone(10000, chainBB, Bk, burnin=0.3, plot=FALSE)
 ssQG <- mcmcQG$steppingstone(10000, chainQG, Bk, burnin=0.3, plot=FALSE)
 
 mlnL <- c("OU"=ssOU$lnr, "BB"=ssBB$lnr, "QG"=ssQG$lnr)
+mlnL
+```
+
+```
+##        OU        BB        QG 
+## -666.4349 -670.4230 -565.7252
 ```
 
 # Allometric models
@@ -862,7 +882,7 @@ tdTb
 plot(tdTb[['lnGlucose']], tdTb[['TbK']])
 ```
 
-![plot of chunk unnamed-chunk-37](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-37-1.png)
+![plot of chunk unnamed-chunk-37](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-37-1.png)
 Let's create a separate table for the predictors, and scale them to a common scale. 
 
 ```r
@@ -981,17 +1001,37 @@ mcmc.NN$run(10000)
 ```
 
 ```r
-chain.11 <- mcmc.11$load()
-chain.N1 <- mcmc.N1$load()
-chain.NN <- mcmc.NN$load()
+chain.11 <- mcmc.11$load(saveRDS=TRUE)
+```
 
+```
+## file saved to ../output/runs/TbK_11///model11_r001.chain.rds
+```
+
+```r
+chain.N1 <- mcmc.N1$load(saveRDS=TRUE)
+```
+
+```
+## file saved to ../output/runs/TbK_N1///modelN1_r001.chain.rds
+```
+
+```r
+chain.NN <- mcmc.NN$load(saveRDS=TRUE)
+```
+
+```
+## file saved to ../output/runs/TbK_NN///modelNN_r001.chain.rds
+```
+
+```r
 chain.11 <- set.burnin(chain.11, 0.3)
 chain.N1 <- set.burnin(chain.N1, 0.3)
 chain.NN <- set.burnin(chain.NN, 0.3)
 plot(chain.N1)
 ```
 
-![plot of chunk unnamed-chunk-41](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-41-1.png)![plot of chunk unnamed-chunk-41](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-41-2.png)
+![plot of chunk unnamed-chunk-41](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-41-1.png)![plot of chunk unnamed-chunk-41](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-41-2.png)
 
 ```r
 summary(chain.N1)
@@ -1003,34 +1043,24 @@ summary(chain.N1)
 ```
 
 ```
-## Warning in rbind(statistics, c(sum.rjpars[[i]]$statistics[1:2], rep(NA, :
-## number of columns of result is not a multiple of vector length (arg 2)
+## Warning in rbind(statistics, c(sum.rjpars[[i]]$statistics[1:2], rep(NA, : number of columns of result is not a multiple of vector length
+## (arg 2)
 ```
 
 ```
 ## 
 ## 
 ## Summary statistics for parameters:
-##                    Mean          SD    Naive SE Time-series SE
-## lnL        -273.2037183  8.90952387 0.336268309    6.540997400
-## prior       -66.2740356  7.17565710 0.270827725    4.159965117
-## alpha        47.7462454 26.54368189 1.001826714   12.571437694
-## sig2         64.8508642 37.74674734 1.424659171   18.245609309
-## beta_lnGlu    0.8540921  0.07983316 0.003013108    0.009693164
-## k             6.7421652  1.52034792 0.057381834    1.002151876
-## ntheta        7.7421652  1.52034792 0.057381834    1.002151876
-## root.theta  311.4920183  0.10540348 0.003978198    0.036670557
-## all theta   309.7269909  1.72540774          NA             NA
-##            Effective Size  HPD95Lower   HPD95Upper
-## lnL              1.855329 -287.599973 -259.1074367
-## prior            2.975391  -77.215631  -55.8054286
-## alpha            4.458127    7.731938   99.6100147
-## sig2             4.279986    9.490945  134.4947585
-## beta_lnGlu      67.832139    0.689994    0.9952919
-## k                2.301542    5.000000    9.0000000
-## ntheta           2.301542    6.000000   10.0000000
-## root.theta       8.261804  311.344212  311.6647176
-## all theta              NA  309.726991    1.7254077
+##                    Mean          SD    Naive SE Time-series SE Effective Size  HPD95Lower   HPD95Upper
+## lnL        -273.2037183  8.90952387 0.336268309    6.540997400       1.855329 -287.599973 -259.1074367
+## prior       -66.2740356  7.17565710 0.270827725    4.159965117       2.975391  -77.215631  -55.8054286
+## alpha        47.7462454 26.54368189 1.001826714   12.571437694       4.458127    7.731938   99.6100147
+## sig2         64.8508642 37.74674734 1.424659171   18.245609309       4.279986    9.490945  134.4947585
+## beta_lnGlu    0.8540921  0.07983316 0.003013108    0.009693164      67.832139    0.689994    0.9952919
+## k             6.7421652  1.52034792 0.057381834    1.002151876       2.301542    5.000000    9.0000000
+## ntheta        7.7421652  1.52034792 0.057381834    1.002151876       2.301542    6.000000   10.0000000
+## root.theta  311.4920183  0.10540348 0.003978198    0.036670557       8.261804  311.344212  311.6647176
+## all theta   309.7269909  1.72540774          NA             NA             NA  309.726991    1.7254077
 ## 
 ## 
 ## Branches with posterior probabilities higher than 0.1:
@@ -1058,7 +1088,7 @@ shiftsumsN1 <- shiftSummaries(chain.N1, mcmc.N1, pp.cutoff=0.5)
 plotShiftSummaries(shiftsumsN1, lwd=2)
 ```
 
-![plot of chunk unnamed-chunk-43](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-43-1.png)![plot of chunk unnamed-chunk-43](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-43-2.png)![plot of chunk unnamed-chunk-43](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-43-3.png)![plot of chunk unnamed-chunk-43](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-43-4.png)![plot of chunk unnamed-chunk-43](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-43-5.png)![plot of chunk unnamed-chunk-43](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-43-6.png)
+![plot of chunk unnamed-chunk-43](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-43-1.png)![plot of chunk unnamed-chunk-43](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-43-2.png)![plot of chunk unnamed-chunk-43](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-43-3.png)![plot of chunk unnamed-chunk-43](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-43-4.png)![plot of chunk unnamed-chunk-43](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-43-5.png)![plot of chunk unnamed-chunk-43](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-43-6.png)
 
 ```r
 dev.off()
@@ -1074,7 +1104,7 @@ shiftsumsNN <- shiftSummaries(chain.NN, mcmc.NN, pp.cutoff=0.5)
 plotShiftSummaries(shiftsumsNN, lwd=2)
 ```
 
-![plot of chunk unnamed-chunk-46](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-46-1.png)![plot of chunk unnamed-chunk-46](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-46-2.png)![plot of chunk unnamed-chunk-46](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-46-3.png)![plot of chunk unnamed-chunk-46](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-46-4.png)![plot of chunk unnamed-chunk-46](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-46-5.png)![plot of chunk unnamed-chunk-46](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-46-6.png)![plot of chunk unnamed-chunk-46](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-46-7.png)
+![plot of chunk unnamed-chunk-46](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-46-1.png)![plot of chunk unnamed-chunk-46](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-46-2.png)![plot of chunk unnamed-chunk-46](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-46-3.png)![plot of chunk unnamed-chunk-46](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-46-4.png)![plot of chunk unnamed-chunk-46](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-46-5.png)![plot of chunk unnamed-chunk-46](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-46-6.png)![plot of chunk unnamed-chunk-46](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-46-7.png)
 
 ```r
 dev.off()
@@ -1095,29 +1125,21 @@ set.seed(1)
 ss.11 <- mcmc.11$steppingstone(10000, chain.11, Bk, burnin=0.3)
 ```
 
-![plot of chunk unnamed-chunk-48](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-48-1.png)
+![plot of chunk unnamed-chunk-48](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-48-1.png)
 
 ```r
 ss.N1 <- mcmc.N1$steppingstone(10000, chain.N1, Bk, burnin=0.3)
 ss.NN <- mcmc.NN$steppingstone(10000, chain.NN, Bk, burnin=0.3)
 ```
 
-![plot of chunk unnamed-chunk-48](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-48-2.png)
+![plot of chunk unnamed-chunk-48](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-48-2.png)
 
 ```r
 ss.TbK <- list(ss.11, ss.N1, ss.NN)
-sapply(ss.TbK, function(x) x$lnr)
-```
-
-```
-## [1] -354.5425 -334.7981 -314.9937
-```
-
-```r
 sapply(ss.TbK, plot)
 ```
 
-![plot of chunk unnamed-chunk-48](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-48-3.png)![plot of chunk unnamed-chunk-48](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-48-4.png)![plot of chunk unnamed-chunk-48](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-48-5.png)![plot of chunk unnamed-chunk-48](https://github.com/uyedaj/EQG2016/blob/master/bayou/R/figure/unnamed-chunk-48-6.png)
+![plot of chunk unnamed-chunk-48](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-48-3.png)![plot of chunk unnamed-chunk-48](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-48-4.png)![plot of chunk unnamed-chunk-48](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-48-5.png)![plot of chunk unnamed-chunk-48](https://github.com/uyedaj/EQG2016/tree/master/bayou/R/figure/unnamed-chunk-48-6.png)
 
 ```
 ## [[1]]
@@ -1129,3 +1151,13 @@ sapply(ss.TbK, plot)
 ## [[3]]
 ## NULL
 ```
+
+```r
+setNames(sapply(ss.TbK, function(x) x$lnr), c("11", "N1", "NN"))
+```
+
+```
+##        11        N1        NN 
+## -354.5666 -316.9635 -320.2305
+```
+
