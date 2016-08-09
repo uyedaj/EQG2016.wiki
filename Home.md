@@ -13,7 +13,73 @@ install.packages("treeplyr")
 
 ```r
 library(bayou)
+```
+
+```
+## Loading required package: ape
+```
+
+```
+## Loading required package: geiger
+```
+
+```
+## Loading required package: phytools
+```
+
+```
+## Loading required package: maps
+```
+
+```
+## Loading required package: coda
+```
+
+```
+## 
+## Attaching package: 'bayou'
+```
+
+```
+## The following object is masked from 'package:grDevices':
+## 
+##     colorRamp
+```
+
+```r
 library(treeplyr)
+```
+
+```
+## Loading required package: dplyr
+```
+
+```
+## 
+## Attaching package: 'dplyr'
+```
+
+```
+## The following objects are masked from 'package:stats':
+## 
+##     filter, lag
+```
+
+```
+## The following objects are masked from 'package:base':
+## 
+##     intersect, setdiff, setequal, union
+```
+
+```
+## 
+## Attaching package: 'treeplyr'
+```
+
+```
+## The following object is masked from 'package:stats':
+## 
+##     reorder
 ```
 
 # Preparing data for analysis with the R package treeplyr.
@@ -152,7 +218,7 @@ priorOU(startpars)
 ```
 
 ```
-## [1] -146.7863
+## [1] -128.1028
 ```
 
 Now that we have a prior function, let's build an MCMC object that will help us run our analyses.
@@ -804,7 +870,27 @@ stepping stone analysis in parallel and conduct the analysis much faster.
 
 ```r
 library(foreach)
+```
+
+```
+## foreach: simple, scalable parallel programming from Revolution Analytics
+## Use Revolution R for scalability, fault tolerance and more.
+## http://www.revolutionanalytics.com
+```
+
+```r
 library(doParallel)
+```
+
+```
+## Loading required package: iterators
+```
+
+```
+## Loading required package: parallel
+```
+
+```r
 registerDoParallel(cores=2)
 
 # Choose the steps from the reference distribution to the posterior distribution, this should be 20-100 steps for a full analysis, 
@@ -813,6 +899,32 @@ registerDoParallel(cores=2)
 
 Bk <- qbeta(seq(0,1, length.out=5), 0.3,1)
 ssOU <- mcmcOU$steppingstone(10000, chainOU, Bk, burnin=0.3, plot=FALSE)
+```
+
+```
+## Loading required package: fitdistrplus
+```
+
+```
+## Loading required package: MASS
+```
+
+```
+## 
+## Attaching package: 'MASS'
+```
+
+```
+## The following object is masked from 'package:dplyr':
+## 
+##     select
+```
+
+```
+## Loading required package: survival
+```
+
+```r
 ssBB <- mcmcBB$steppingstone(10000, chainBB, Bk, burnin=0.3, plot=FALSE)
 ssQG <- mcmcQG$steppingstone(10000, chainQG, Bk, burnin=0.3, plot=FALSE)
 
@@ -822,7 +934,7 @@ mlnL
 
 ```
 ##        OU        BB        QG 
-## -666.4349 -670.4230 -565.7252
+## -651.8179 -676.3815 -567.0642
 ```
 
 # Allometric models
@@ -1158,5 +1270,5 @@ setNames(sapply(ss.TbK, function(x) x$lnr), c("11", "N1", "NN"))
 
 ```
 ##        11        N1        NN 
-## -354.5666 -316.9635 -320.2305
+## -354.5103 -346.8767 -316.6788
 ```
